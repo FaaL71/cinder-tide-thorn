@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinder, Tide &amp; Thorn — a triad card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Cinder, Tide and Thorn card game">
+
+  <!-- ======================= TITLE ======================= -->
+  <section id="screen-title" class="screen active">
+    <div class="title-glow" aria-hidden="true"></div>
+    <p class="title-kicker">A TRIAD CARD DUEL</p>
+    <h1 class="title-name"><span class="t-cinder">CINDER</span><span class="title-amp">,</span>
+      <span class="t-tide">TIDE</span> <span class="title-amp">&amp;</span>
+      <span class="t-thorn">THORN</span></h1>
+    <p class="title-sub">Outplay the Thornwarden. Read the triad, win the clash, break their guard.</p>
+
+    <div class="title-fan" id="title-fan" aria-hidden="true"></div>
+
+    <div class="title-rules">
+      <div class="rule"><b class="t-cinder">CINDER</b> burns <b class="t-thorn">THORN</b></div>
+      <div class="rule-dot">◆</div>
+      <div class="rule"><b class="t-thorn">THORN</b> drinks <b class="t-tide">TIDE</b></div>
+      <div class="rule-dot">◆</div>
+      <div class="rule"><b class="t-tide">TIDE</b> quenches <b class="t-cinder">CINDER</b></div>
+    </div>
+    <p class="title-how">Winning element gains <b>+3 power</b>. Higher power deals the difference as damage.
+      Win a clash to trigger your card's gift: burn, heal, or shield. First guard to fall loses.</p>
+
+    <div class="difficulty" role="group" aria-label="Difficulty">
+      <button class="diff-btn" data-diff="squire">SQUIRE<small>gentle rival</small></button>
+      <button class="diff-btn selected" data-diff="knight">KNIGHT<small>a fair duel</small></button>
+      <button class="diff-btn" data-diff="warlord">WARLORD<small>reads your hand</small></button>
+    </div>
+
+    <button id="btn-start" class="btn-hero">⚔&nbsp; BEGIN THE DUEL</button>
+    <p class="title-keys">Click a card or press <kbd>1</kbd>–<kbd>5</kbd> &nbsp;·&nbsp; <kbd>H</kbd> help &nbsp;·&nbsp; <kbd>M</kbd> sound</p>
+  </section>
+
+  <!-- ======================= TABLE ======================= -->
+  <section id="screen-table" class="screen">
+    <header class="duelist rival">
+      <div class="portrait portrait-rival" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M50 6 L86 34 L78 92 L22 92 L14 34 Z" fill="#123b2e" stroke="#c9a24b" stroke-width="3"/>
+        <circle cx="50" cy="42" r="17" fill="#0a241c"/><path d="M33 40 Q50 22 67 40 L63 58 Q50 66 37 58 Z" fill="#1d5c43"/>
+        <circle cx="43" cy="43" r="3.2" fill="#ffd970"/><circle cx="57" cy="43" r="3.2" fill="#ffd970"/>
+        <path d="M50 66 L42 84 L50 78 L58 84 Z" fill="#c9a24b"/></svg>
+      </div>
+      <div class="duelist-info">
+        <div class="duelist-name">THE THORNWARDEN <span id="rival-diff" class="diff-tag">KNIGHT</span></div>
+        <div class="hp-row">
+          <span class="hp-heart">♥</span>
+          <div class="hp-bar"><div id="rival-hp-fill" class="hp-fill rival-fill"></div><span id="rival-hp-text" class="hp-text">24 / 24</span></div>
+          <span id="rival-shield" class="shield-tag" hidden>🛡 0</span>
+        </div>
+        <div class="duelist-sub"><span id="rival-deck">Deck 25</span> · <span id="rival-wins">Clashes won 0</span></div>
+      </div>
+      <div class="hand hand-rival" id="rival-hand" aria-label="Opponent hand"></div>
+      <div class="round-box"><small>ROUND</small><b id="round-num">1</b></div>
+    </header>
+
+    <section class="arena" aria-label="Clash arena">
+      <div class="arena-ring" aria-hidden="true"></div>
+      <div class="arena-slot" id="slot-rival"><div class="slot-ghost">RIVAL<br>CARD</div></div>
+      <div class="arena-mid">
+        <div id="clash-banner" class="clash-banner">Choose a card to clash</div>
+        <div id="clash-detail" class="clash-detail">Cinder burns Thorn · Thorn drinks Tide · Tide quenches Cinder</div>
+        <div id="combo-tag" class="combo-tag" hidden>🔥 COMBO ×2 — bonus damage!</div>
+      </div>
+      <div class="arena-slot" id="slot-player"><div class="slot-ghost">YOUR<br>CARD</div></div>
+      <div id="fx-layer" aria-hidden="true"></div>
+    </section>
+
+    <footer class="duelist player">
+      <div class="portrait portrait-player" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M50 6 L86 34 L78 92 L22 92 L14 34 Z" fill="#3d1d10" stroke="#c9a24b" stroke-width="3"/>
+        <circle cx="50" cy="42" r="17" fill="#241009"/><path d="M33 40 Q50 20 67 40 L64 56 Q50 64 36 56 Z" fill="#8a3b16"/>
+        <circle cx="43" cy="43" r="3.2" fill="#ffe9a8"/><circle cx="57" cy="43" r="3.2" fill="#ffe9a8"/>
+        <path d="M50 62 L40 86 L50 79 L60 86 Z" fill="#ffb347"/></svg>
+      </div>
+      <div class="duelist-info">
+        <div class="duelist-name">YOU <span class="diff-tag you-tag">TRIAD DUELIST</span></div>
+        <div class="hp-row">
+          <span class="hp-heart">♥</span>
+          <div class="hp-bar"><div id="player-hp-fill" class="hp-fill player-fill"></div><span id="player-hp-text" class="hp-text">24 / 24</span></div>
+          <span id="player-shield" class="shield-tag" hidden>🛡 0</span>
+        </div>
+        <div class="duelist-sub"><span id="player-deck">Deck 25</span> · <span id="player-wins">Clashes won 0</span> · <span id="player-score">Damage dealt 0</span></div>
+      </div>
+      <div class="hand hand-player" id="player-hand" aria-label="Your hand"></div>
+    </footer>
+
+    <aside class="triad-legend" aria-label="Triad legend">
+      <h3>THE TRIAD · +3</h3>
+      <p><span class="t-cinder">● CINDER</span> burns <span class="t-thorn">THORN</span></p>
+      <p><span class="t-thorn">● THORN</span> drinks <span class="t-tide">TIDE</span></p>
+      <p><span class="t-tide">● TIDE</span> quenches <span class="t-cinder">CINDER</span></p>
+      <hr>
+      <p class="legend-gift">Win a clash, gain the gift:<br>🔥 burn +2 · 💧 heal 2 · 🌿 shield +3</p>
+    </aside>
+
+    <div class="table-tools">
+      <button id="btn-help" class="tool-btn" title="Help (H)">? HELP</button>
+      <button id="btn-sound" class="tool-btn" title="Sound (M)">♪ SOUND ON</button>
+      <button id="btn-restart" class="tool-btn" title="Restart (R)">↺ RESTART</button>
+    </div>
+  </section>
+
+  <!-- ======================= END ======================= -->
+  <section id="screen-end" class="screen">
+    <div class="end-split">
+      <div class="end-side end-you" id="end-you">
+        <p class="end-kicker">YOU</p>
+        <h2 class="end-verdict" id="end-you-verdict">VICTORY</h2>
+        <p class="end-line" id="end-you-line">The Thornwarden's guard is broken.</p>
+        <div class="end-hearts" id="end-you-hearts">♥♥♥♥♥</div>
+      </div>
+      <div class="end-vs" aria-hidden="true">⚔</div>
+      <div class="end-side end-rival" id="end-rival">
+        <p class="end-kicker">THE THORNWARDEN</p>
+        <h2 class="end-verdict" id="end-rival-verdict">DEFEATED</h2>
+        <p class="end-line" id="end-rival-line">Thorn, tide and cinder bow to you.</p>
+        <div class="end-hearts" id="end-rival-hearts">♡♡♡♡♡</div>
+      </div>
+    </div>
+    <div class="end-stats" id="end-stats"></div>
+    <div class="end-actions">
+      <button id="btn-again" class="btn-hero">↺&nbsp; DUEL AGAIN</button>
+      <button id="btn-menu" class="btn-ghost">TITLE SCREEN</button>
+    </div>
+    <p class="title-keys">Press <kbd>Enter</kbd> to duel again</p>
+  </section>
+
+  <!-- ======================= HELP ======================= -->
+  <div id="help-overlay" hidden>
+    <div class="help-card">
+      <h2>How the triad duel works</h2>
+      <ul>
+        <li><b>The triad:</b> <span class="t-cinder">Cinder</span> burns <span class="t-thorn">Thorn</span>,
+          <span class="t-thorn">Thorn</span> drinks <span class="t-tide">Tide</span>,
+          <span class="t-tide">Tide</span> quenches <span class="t-cinder">Cinder</span>.
+          The winning element adds <b>+3 power</b> to its card.</li>
+        <li><b>The clash:</b> pick 1 of your 5 cards. The Thornwarden answers in secret, then both flip.
+          Higher total power wins; the loser takes damage equal to the difference.</li>
+        <li><b>Gifts:</b> win a clash and your card's gift fires — Cinder <b>burns +2</b>,
+          Tide <b>heals 2 ♥</b>, Thorn <b>shields +3 🛡</b> (shield absorbs damage first).</li>
+        <li><b>Combo:</b> winning streaks add +1 bonus damage per streak (up to +3). A tie wounds both duelists for 1.</li>
+        <li><b>End:</b> reduce the Thornwarden from 24 ♥ to 0 before they do the same to you.
+          You draw back up to 5 cards after every clash.</li>
+        <li><b>Keys:</b> <kbd>1</kbd>–<kbd>5</kbd> play a card, <kbd>←</kbd><kbd>→</kbd> + <kbd>Enter</kbd> choose,
+          <kbd>H</kbd> help, <kbd>M</kbd> sound, <kbd>R</kbd> restart.</li>
+      </ul>
+      <button id="btn-help-close" class="btn-hero small">BACK TO THE DUEL</button>
+    </div>
+  </div>
+</main>
+<script src="cards.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
